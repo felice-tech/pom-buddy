@@ -1,0 +1,83 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; overflow: hidden; height: 100%; }
+body { font: 12px -apple-system, "Segoe UI", sans-serif; color: #2b2a33; user-select: none; }
+#stage { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; padding-bottom: 4px; }
+.flipped #stage { flex-direction: column-reverse; padding: 4px 0 0; } /* dog at the top, panel and bubble below */
+[hidden] { display: none !important; }
+#panel, #bubble { background: #fff; border: 1px solid #e3e0ea; border-radius: 14px; box-shadow: 0 4px 12px #0002; }
+#panel { width: 230px; padding: 10px 12px; }
+#bubble { position: relative; max-width: 230px; padding: 7px 24px; font-weight: 600; text-align: center; cursor: pointer; }
+#close { position: absolute; top: 3px; right: 4px; flex: none; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: #2b2a33; font-size: 14px; line-height: 18px; opacity: .45; }
+#close:hover { opacity: 1; background: #0001; }
+#bubble.needs { background: #fff1d6; border-color: #f0b44c; }
+#bubble.done { background: #e2f6e6; border-color: #6cc283; }
+#bubble.meeting { background: #e4ecff; border-color: #7d9cf2; }
+#bubble .join { margin-top: 4px; color: #2456d6; text-decoration: underline; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#bubble .join:hover { color: #163f9e; }
+#bubble .hint { margin-top: 2px; font-size: 11px; font-weight: 400; opacity: .7; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+#time { font-size: 34px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+button { flex: 1; font: inherit; padding: 4px 0; border-radius: 8px; border: 1px solid #d9d5e3; background: #f6f5f9; cursor: pointer; }
+#toggle { background: #e8604c; border-color: #e8604c; color: #fff; font-weight: 600; }
+.mins { margin-top: 8px; }
+input { width: 48px; font: inherit; border: 1px solid #d9d5e3; border-radius: 6px; padding: 2px 4px; }
+#list { list-style: none; margin-top: 8px; border-top: 1px solid #eee; padding-top: 6px; max-height: 76px; overflow: auto; }
+#list li { display: flex; gap: 6px; padding: 1px 0; cursor: pointer; white-space: nowrap; }
+#list span { overflow: hidden; text-overflow: ellipsis; flex: 1; }
+
+#pet { position: relative; width: 150px; height: 150px; cursor: grab; touch-action: none; }
+#pet:active { cursor: grabbing; }
+#chip { position: absolute; bottom: 0; right: 0; z-index: 1; background: #2b2a33; color: #fff; border-radius: 10px; padding: 1px 7px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fur, .paw, .muzzle { fill: #fff; stroke: #c6c0d2; stroke-width: 1.6; stroke-linejoin: round; }
+.muzzle { fill: #fdfbf8; stroke: none; }
+.pink, .blush, .tongue { fill: #ffb3c1; }
+.blush { opacity: .55; }
+.eyes circle, .nose { fill: #25232c; }
+.eyes .glint { fill: #fff; }
+.eyes path, .mouth { fill: none; stroke: #25232c; stroke-width: 2.6; stroke-linecap: round; }
+.mouth { stroke-width: 1.8; }
+.shadow { fill: #0002; }
+.eyes.happy, .eyes.sleep, .tongue { display: none; }
+.floaty { animation: float 3s ease-in-out infinite; }
+.tail { transform-origin: 112px 110px; animation: wag 1.6s ease-in-out infinite; }
+.eyes.open { transform-origin: 80px 68px; animation: blink 4.5s infinite; }
+.ear, .head { transform-origin: 80px 70px; }
+/* Working: humming along, with a "…" bubble beside his head */
+.working .head { animation: hum 2.4s ease-in-out infinite; }
+#hum { display: none; position: absolute; top: 2px; right: -14px; z-index: 1; gap: 4px; padding: 6px 8px;
+  background: #fff; border: 1px solid #e3e0ea; border-radius: 12px 12px 12px 3px; box-shadow: 0 2px 6px #0002; pointer-events: none; }
+#hum i { width: 6px; height: 6px; border-radius: 50%; background: #8a8496; animation: dot 1.2s ease-in-out infinite; }
+#hum i:nth-child(2) { animation-delay: .2s; }
+#hum i:nth-child(3) { animation-delay: .4s; }
+.working #hum { display: flex; }
+.done .floaty { animation: hop .7s ease-in-out infinite; }
+.done .eyes.open { display: none; }
+.done .eyes.happy, .done .tongue { display: inline; }
+.done .tail { animation-duration: .25s; }
+.needs .head { animation: tilt .6s ease-in-out infinite; }
+.needs .ear.l { transform: rotate(-7deg); }
+.needs .ear.r { transform: rotate(7deg); }
+.sleeping .eyes.open { display: none; }
+.sleeping .eyes.sleep { display: inline; }
+.sleeping .floaty { animation-duration: 5s; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes hop { 40% { transform: translateY(-13px); } }
+@keyframes wag { 50% { transform: rotate(11deg); } }
+@keyframes hum { 25% { transform: rotate(-3deg) translateY(1px); } 75% { transform: rotate(3deg) translateY(1px); } }
+@keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes tilt { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+
+/* Rubbed: happy squint, big blush, tongue out, fast wag, wiggle, ears relax, hearts */
+#dog.petted .eyes.open, #dog.petted .eyes.sleep { display: none; }
+#dog.petted .eyes.happy, #dog.petted .tongue { display: inline; }
+#dog.petted .blush { opacity: .95; }
+#dog.petted .tail { animation-duration: .25s; }
+#dog.petted .head { animation: tilt .5s ease-in-out infinite; }
+#dog.petted .floaty { transform-origin: 80px 145px; animation: wiggle .5s ease-in-out infinite; }
+#dog.petted .ear.l { transform-origin: 52px 48px; transform: rotate(-18deg); }
+#dog.petted .ear.r { transform-origin: 108px 48px; transform: rotate(18deg); }
+.heart { position: absolute; top: 14px; z-index: 2; color: #ff7a93; font-size: 18px; pointer-events: none; animation: heart 1s ease-out forwards; }
+@keyframes wiggle { 25% { transform: translateY(-4px) rotate(-3deg); } 75% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes heart { from { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; } to { opacity: 0; transform: translateY(-42px) scale(1.15); } }

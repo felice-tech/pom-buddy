@@ -1,0 +1,15 @@
+{
+  "name": "pom-buddy",
+  "version": "1.0.0",
+  "description": "Floating white mini Pomeranian with a Pomodoro timer and Claude status",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "connect-claude-code": "node hooks/install.js",
+    "disconnect-claude-code": "node hooks/install.js --remove",
+    "start-at-login": "node app/autostart.js",
+    "stop-at-login": "node app/autostart.js --remove"
+  },
+  "devDependencies": { "electron": "^45.8.2" }
+}

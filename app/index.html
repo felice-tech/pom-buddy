@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="panel" class="hit" hidden>
+    <div class="row"><b id="phase">Focus</b><span id="count">🍅 0</span></div>
+    <div id="time">25:00</div>
+    <div class="row buttons"><button id="toggle">Start</button><button id="skip">Skip</button><button id="reset">Reset</button></div>
+    <div class="row mins"><label>Focus <input id="focus" type="number" min="1" max="180"></label><label>Break <input id="short" type="number" min="1" max="180"></label></div>
+    <ul id="list"></ul>
+  </div>
+  <div id="bubble" class="hit" hidden><button id="close" title="Close" aria-label="Close">×</button><div id="msg"></div></div>
+  <div id="pet" class="hit idle" title="Click for timer · drag to move">
+    <div id="chip" hidden></div>
+    <div id="hum" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg id="dog" viewBox="0 0 160 160" width="150" height="150">
+  <ellipse class="shadow" cx="80" cy="152" rx="36" ry="5"/>
+  <g class="floaty">
+    <g class="tail"><path class="fur" d="M141.0 92.0 Q147.9 100.2 138.0 103.4 Q139.7 113.9 129.9 111.1 Q125.8 120.7 119.3 112.8 Q110.8 118.4 109.6 107.9 Q99.3 107.7 103.8 97.9 Q95.0 92.0 103.8 86.1 Q99.3 76.3 109.6 76.1 Q110.8 65.6 119.3 71.2 Q125.8 63.3 129.9 72.9 Q139.7 70.1 138.0 80.6 Q147.9 83.8 141.0 92.0Z"/></g>
+    <path class="fur" d="M119.0 112.0 Q127.0 120.5 115.6 125.0 Q118.8 136.1 106.1 135.8 Q104.0 147.5 92.1 142.4 Q85.0 152.8 75.9 143.8 Q65.2 151.0 60.5 139.7 Q47.9 142.5 48.4 130.8 Q36.1 128.7 41.9 118.7 Q32.0 112.0 41.9 105.3 Q36.1 95.3 48.4 93.2 Q47.9 81.5 60.5 84.3 Q65.2 73.0 75.9 80.2 Q85.0 71.2 92.1 81.6 Q104.0 76.5 106.1 88.2 Q118.8 87.9 115.6 99.0 Q127.0 103.5 119.0 112.0Z"/>
+    <ellipse class="paw" cx="65" cy="141" rx="12" ry="8"/><ellipse class="paw" cx="95" cy="141" rx="12" ry="8"/>
+    <g class="head">
+      <g class="ear l"><path class="fur" d="M42 52 Q34 14 45 14 Q58 18 68 36 Z"/><path class="pink" d="M46 44 Q42 24 47 23 Q54 26 60 35 Z"/></g>
+      <g class="ear r"><path class="fur" d="M118 52 Q126 14 115 14 Q102 18 92 36 Z"/><path class="pink" d="M114 44 Q118 24 113 23 Q106 26 100 35 Z"/></g>
+      <path class="fur" d="M123.9 71.0 Q131.4 79.4 120.3 83.2 Q124.4 93.6 112.5 93.7 Q112.7 105.0 101.0 101.4 Q97.3 112.4 87.4 105.5 Q80.1 115.0 72.9 105.5 Q62.9 112.5 59.2 101.5 Q47.6 105.2 47.7 93.8 Q35.7 93.8 39.8 83.4 Q28.7 79.7 36.2 71.2 Q27.2 64.2 37.3 58.8 Q31.4 49.2 43.1 47.3 Q40.9 36.3 52.9 38.1 Q54.7 26.7 65.6 32.1 Q71.1 21.7 79.9 30.0 Q88.6 21.6 94.2 32.0 Q105.1 26.6 106.9 38.0 Q118.9 36.1 116.8 47.1 Q128.5 49.0 122.6 58.6 Q132.8 64.0 123.9 71.0Z"/>
+      <ellipse class="muzzle" cx="80" cy="84" rx="19" ry="14"/>
+      <g class="eyes open">
+        <circle cx="62" cy="68" r="6.5"/><circle cx="98" cy="68" r="6.5"/>
+        <circle class="glint" cx="64" cy="65.5" r="2.2"/><circle class="glint" cx="100" cy="65.5" r="2.2"/>
+      </g>
+      <g class="eyes happy"><path d="M55 70 Q62 61 69 70"/><path d="M91 70 Q98 61 105 70"/></g>
+      <g class="eyes sleep"><path d="M55 67 Q62 73 69 67"/><path d="M91 67 Q98 73 105 67"/></g>
+      <ellipse class="blush" cx="51" cy="82" rx="7" ry="4"/><ellipse class="blush" cx="109" cy="82" rx="7" ry="4"/>
+      <ellipse class="nose" cx="80" cy="79" rx="6" ry="4.5"/>
+      <path class="mouth" d="M80 83 V87 M80 87 Q75 92 71 87 M80 87 Q85 92 89 87"/>
+      <path class="tongue" d="M75 90 Q80 101 85 90 Q80 92 75 90Z"/>
+    </g>
+  </g>
+</svg>
+  </div>
+</div>
+<script src="rub.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
